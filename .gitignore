@@ -1,0 +1,17 @@
+node_modules/
+baileys_auth_info/
+auth_info/
+config/owners.json
+config/settings.json
+config/soundStickers.json
+config/update.json
+qr.txt
+logs/
+temp/
+*.log
+*.zip
+*.mp4
+bin/
+.env
+.env.*
+.npmrc
