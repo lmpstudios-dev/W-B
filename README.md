@@ -1,4 +1,4 @@
-# botstickers con sonido
+# L.M.P BOT
 
 **Español** | [English](README.en.md)
 
