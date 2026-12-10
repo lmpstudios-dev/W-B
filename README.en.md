@@ -1,576 +1,554 @@
-# botstickers with sound
+L.M.P BOT
 
-[Español](README.md) | **English**
+WhatsApp Sticker Bot · Termux · Windows · Linux
 
-WhatsApp bot for making stickers. It runs on Termux and Windows.
+"Español" (README.md) | "English" (README.en.md)
 
-The bot replies in Spanish, and the commands are the same in every language.
+A WhatsApp bot built with Node.js that allows you to create, customize, and convert stickers from images, videos, audio, and supported links.
 
-<details>
-<summary><b>Is this bot safe? (tap to see)</b></summary>
+Designed to run on Android through Termux, Windows, and Linux.
 
-Yes, it's not a virus. Everything it includes is plain text files with code,
-so you can open them and read what they do.
+---
 
-#### What it does
+Table of Contents
 
-- Connects to your WhatsApp as a linked device, just like WhatsApp Web.
-- Only replies when someone sends a command (#menu, #s, #s+a, #toimg, #tomp4,
-  #cmp3, #recortar, #s-audio, #sr, #s-name and the owner commands). It
-  never sends messages on its own or posts statuses.
-- The owner commands (#menu-owner, #grupos, #privado, #limite, #s-links, #listagrupos, #permitir,
-  #quitar, #paquete and #duracion) only work from your personal number. If someone else sends
-  them, the bot doesn't answer.
-- Turns the photos and videos people send into stickers, and deletes the
-  temporary files by itself.
+- "Features" (#features)
+- "Security and Privacy" (#security-and-privacy)
+- "Commands" (#commands)
+- "Owner Commands" (#owner-commands)
+- "Stickers from Links" (#stickers-from-links)
+- "Usage Limits and Performance" (#usage-limits-and-performance)
+- "Installation on Android" (#installation-on-android-termux)
+- "Installation on Windows" (#installation-on-windows)
+- "Installation on Linux" (#installation-on-linux)
+- "Owner Configuration" (#owner-configuration)
+- "Troubleshooting" (#troubleshooting)
+- "Logging Out of WhatsApp" (#logging-out-of-whatsapp)
+- "Uninstallation" (#uninstallation)
 
-#### What it doesn't do
+---
 
-- It doesn't send your data, photos or messages to other servers.
-- It doesn't read your contacts or the files on your phone.
-- It doesn't ask for passwords or payment details.
+Features
 
-#### What it connects to
+- Convert images and videos into stickers.
+- Create animated stickers with sound.
+- Download multimedia content from supported links.
+- Convert stickers into images and videos.
+- Extract audio from videos in MP3 format.
+- Crop videos into a square format.
+- Customize sticker pack names and authors.
+- Owner-only command system.
+- Configure bot availability in groups and private chats.
+- Usage controls to reduce excessive requests.
+- Process up to 3 videos simultaneously.
+- Check for updates through GitHub with user authorization.
 
-- During installation, it downloads what it needs from Termux (pkg) and
-  npm, which are the official sources. On Termux it also installs python,
-  and uses pip to install yt-dlp and instaloader for stickers from links.
-- On Windows and Linux, yt-dlp and instaloader don't come with the bot. If
-  you want stickers from links, you install them yourself with winget, pip or pipx.
-- When it starts, it checks GitHub for the current WhatsApp Web version.
-  After that it only talks to WhatsApp.
-- When you start it, it checks GitHub for a new version of the bot. It
-  only downloads it if you accept.
-- If someone uses `#s <link>`, the bot downloads that video from the
-  link's site (TikTok, Facebook, X, YouTube or Pinterest with yt-dlp; Instagram with
-  instaloader). It only downloads public videos and doesn't ask for
-  your account on any of those sites. Pinterest photos are downloaded
-  by the bot directly from Pinterest's image servers.
+Security and Privacy
 
-#### Where your data stays
+L.M.P BOT connects to WhatsApp through a linked device, similar to WhatsApp Web.
 
-Your WhatsApp session is saved in the `baileys_auth_info` folder, inside
-the bot's folder, and it isn't uploaded anywhere.
+How it works
 
-To delete it on Android, stop the bot and type this in Termux:
+- The bot responds to supported commands.
+- It does not publish statuses or send unsolicited messages.
+- Owner commands are restricted to authorized phone numbers.
+- Temporary files used during conversions are deleted.
+- Your WhatsApp session remains stored locally.
 
-```bash
-rm -rf ~/botstickers/baileys_auth_info
-```
+External connections
 
-The folder is inside Termux's private storage, so it doesn't show up in
-the file manager and can't be deleted from there. If you uninstall
-Termux, it's deleted too.
+The bot uses the services required for its operation:
 
-On Windows, close the bot and delete the `baileys_auth_info` folder inside
-the bot's folder.
+- WhatsApp: connection and message reception.
+- GitHub: version checks and updates.
+- npm and package repositories: dependency installation.
+- yt-dlp: downloading content from supported platforms.
+- Instaloader: downloading public Instagram posts.
 
-You can also log out the session from WhatsApp, in Linked devices.
+When a multimedia link is submitted, the bot retrieves the content from the corresponding service for processing.
 
-Your owner number is saved in `config/owners.json`, and what you choose
-with #grupos, #privado, #limite, #s-links, #permitir, #paquete and #duracion is saved in
-`config/settings.json`. Both files stay on your phone or PC.
+Important files
 
-#### Things to keep in mind
+File or folder| Purpose
+"baileys_auth_info/"| WhatsApp session credentials.
+"config/owners.json"| Authorized owner phone numbers.
+"config/settings.json"| Bot settings and preferences.
+"temp/"| Temporary files.
 
-- WhatsApp doesn't officially allow bots on regular accounts, so there's a
-  small risk the number gets banned. If that worries you, use a number
-  that isn't your main one.
-- It's best if only you or a small group use the bot. The fewer people
-  send commands, the lower the risk. With `#privado off` the bot stops
-  replying in private chats, and with `#permitir` you can keep it only in
-  the groups you choose.
-- Type your owner number correctly. Whoever has that number can use the
-  bot without limits and control its commands.
-- Making the bot's number public is risky. If many people message it, the
-  bot sends lots of messages in a row, and WhatsApp may treat it as spam
-  and ban the number. If some people also report it, a ban is more likely.
-  So if you're going to share it, use a separate number you don't mind
-  losing.
-- Only download the bot from its creator. If someone gives you a modified
-  copy, there's no way to be sure it's the same.
-- Never share the `baileys_auth_info` folder: with it, someone could get
-  into your WhatsApp.
+Important: Never share the "baileys_auth_info" folder. Anyone with access to its credentials could potentially use your WhatsApp session.
 
-</details>
+WhatsApp may restrict accounts that use unofficial automation. Using a secondary phone number is recommended if you do not want to risk your primary number.
 
-## Video tutorial that TikTok removed
+---
 
-https://github.com/user-attachments/assets/dbd03b35-76f3-4806-a1fa-f1958b2dbc60
+Commands
 
-## Commands
+Send commands in a WhatsApp chat together with the corresponding file, or reply to a message containing multimedia content.
 
-| Command | What it does |
-| --- | --- |
-| `#menu` | Shows the list of commands |
-| `#s` | Turns a photo or video into a sticker |
-| `#s "hola"` | Sticker with the text "hola" at the bottom |
-| `#s <link>` | Sticker from a link (TikTok, Facebook, X, YouTube, Instagram or Pinterest), cropped square and centered |
-| `#s <link> completo` | Same, but with the whole video centered (not cropped) |
-| `#s+a` | Video sticker with sound |
-| `#s+a <link>` | Sticker with sound from a link |
-| `#toimg` | Sticker to image |
-| `#tomp4` | Animated sticker to video |
-| `#cmp3` | Video to MP3 |
-| `#recortar` / `#r` | Crops a video to 1:1 |
-| `#s-audio` | Adds or changes a sticker's sound. Reply to the sticker, then to the audio |
-| `#sr` | Reacts to a message with a sticker. Reply to the sticker, then to the message |
-| `#s-name "pack" "author"` | Changes a sticker's pack name and author |
-| `#s-name "pack"` | Changes a sticker's pack name and leaves it with no author |
+Command| Description
+"#menu"| Displays the command menu.
+"#s"| Converts an image or video into a sticker.
+"#s "text""| Creates a sticker with text.
+"#s <link>"| Creates a sticker from a supported link.
+"#s <link> completo"| Creates a sticker using the full video without cropping.
+"#s+a"| Creates an animated video sticker with sound.
+"#s+a <link>"| Creates a sticker with sound from a link.
+"#toimg"| Converts a sticker into an image.
+"#tomp4"| Converts an animated sticker into a video.
+"#cmp3"| Extracts audio from a video as an MP3 file.
+"#recortar" / "#r"| Crops a video to a 1:1 square format.
+"#s-audio"| Adds or changes a sticker's audio.
+"#sr"| Uses a sticker to react to a message.
+"#s-name "pack" "author""| Changes a sticker's pack name and author.
+"#s-name "pack""| Changes a sticker's pack name and removes the author.
 
-Send the command together with the photo or video, or as a reply to a
-message.
+---
 
-### Owner commands
+Owner Commands
 
-The owner is your personal number. The bot asks for it the first time you
-start it, after you choose how to link it, and saves it in
-`config/owners.json`. Only that number can use these commands. If someone
-else sends them, the bot doesn't answer.
+These commands are exclusively available to phone numbers registered in "config/owners.json".
 
-The bot always works for the owner, even when it's turned off in groups
-or private chats.
+The owner can use them even when the bot is disabled for other users.
 
-| Command | What it does |
-| --- | --- |
-| `#menu-owner` | Shows the list of owner commands |
-| `#grupos on` / `#grupos off` | Lets the bot work in groups or not |
-| `#privado on` / `#privado off` | Lets the bot work in private chats or not |
-| `#limite on` / `#limite off` | Turns the command limit on or off for everyone (off by default) |
-| `#s-links on` / `#s-links off` | Lets users make stickers from links or not (on by default) |
-| `#listagrupos` | Shows the groups the bot is in |
-| `#permitir <number>` | Makes the bot work only in the groups you allow |
-| `#quitar <number>` | Removes a group from the allowed list |
-| `#paquete "name" "author"` | Changes the pack and author of the stickers the bot makes |
-| `#paquete "name" +n` | Changes the pack and keeps the name of whoever makes the sticker as the author |
-| `#paquete "name"` | Changes the pack and leaves the stickers with no author |
-| `#paquete reset` | Goes back to the usual pack and author |
-| `#duracion` | Shows how long the owner's and users' video stickers last |
-| `#duracion <seconds>` | Changes how long the owner's video stickers last, from 5 to 30 s (20 by default) |
-| `#duracion todos on` / `#duracion todos off` | Lets users make stickers as long as the owner's, or sets them back to 12 s |
+Command| Description
+"#menu-owner"| Displays the owner command menu.
+"#grupos on/off"| Enables or disables the bot in groups.
+"#privado on/off"| Enables or disables the bot in private chats.
+"#limite on/off"| Enables or disables additional usage limits.
+"#s-links on/off"| Allows or blocks sticker creation from links.
+"#listagrupos"| Displays the groups where the bot is present.
+"#permitir <number>"| Authorizes a group.
+"#quitar <number>"| Removes a group's authorization.
+"#paquete "name" "author""| Changes the sticker pack name and author.
+"#paquete "name" +n"| Uses the sticker creator's name as the author.
+"#paquete "name""| Sets a sticker pack without an author.
+"#paquete reset"| Restores the default values.
+"#duracion"| Displays the configured video sticker duration.
+"#duracion <seconds>"| Changes the owner's video sticker duration, from 5 to 30 seconds.
+"#duracion todos on/off"| Allows or prevents users from using the owner's duration.
 
-The number for `#permitir` and `#quitar` is the one shown in
-`#listagrupos`. You can also send `#permitir` or `#quitar` inside the
-group, without a number. If no groups are allowed, the bot works in all
-of them.
+The numbers used with "#permitir" and "#quitar" correspond to the group identifiers displayed by "#listagrupos".
 
-#### Change the owner number
+You can also execute these commands directly inside the group without specifying its number.
 
-The bot asks for the owner number only when you link it for the first
-time. To change it later, edit `config/owners.json` and restart the bot.
+If no groups are authorized, the bot works in all groups, depending on the general settings.
 
-In Termux, stop the bot with Ctrl+C and type this line. Replace
-50212345678 with your new number, all together and with the country code:
+---
 
-```
-cd ~/botstickers && echo '["50212345678"]' > config/owners.json && bash start.sh
-```
+Stickers from Links
 
-On Windows, close the bot, open `config\owners.json`, change the number
-between the quotes, save the file and open `iniciar.bat`.
+The bot supports creating stickers from multimedia links on:
 
-To have more than one owner, separate the numbers with commas:
-`["50212345678", "50287654321"]`.
+- TikTok
+- Facebook
+- X (Twitter)
+- YouTube
+- Instagram
+- Pinterest
 
-If you delete `config/owners.json`, the bot won't ask for the number again
-until you link it again. Until then, the owner commands only work from the
-bot's own number.
+Available modes
 
-Without `#paquete`, stickers come out with the GoodStickers pack and the
-name of whoever made them as the author. With `#paquete` they all come out
-with the pack and author you choose. Stickers that were already made don't
-change.
+Square sticker
 
-<details>
-<summary><b>Usage limits (tap to see)</b></summary>
+"#s <link>"
 
-The bot limits how many commands each person can send and how often.
-That gives WhatsApp fewer reasons to treat it as spam and keeps the phone
-from getting overloaded. It also stops a single person from keeping the
-bot busy all the time.
+Downloads the video, removes black borders, and adapts it to a square format.
 
-The limit of 10 commands every 10 s per person is always on to protect
-the number. The rest are off by default. They matter most if you decide
-to let more people use the bot, for example in a group or if you share its
-number. To turn them on, send `#limite on`.
+Full video
 
-| Limit | What happens if someone goes over it |
-| --- | --- |
-| 1 s between commands | The bot waits that second, then runs it |
-| 5 s between heavy conversions (`#s+a`, `#tomp4`, `#cmp3`, `#recortar` / `#r`, `#s <link>`) | The bot waits those seconds, then runs it |
-| 10 commands every 10 s per person (always on) | It says how long to wait |
-| 6 heavy conversions per minute | It says how long to wait |
-| 15 stickers per hour per person | It says in how many minutes they can make more |
-| 25 commands every 10 s in the same group | It says in the group how long to wait |
+"#s <link> completo"
 
-The limits count the last 10 s, 1 min or 1 hour from now, so they free
-up little by little. The warning is sent at most once every 30 s per
-person. Between warnings, the bot ignores that person's commands without
-replying. The same person counts the same whether WhatsApp sends their
-number or a hidden ID (LID).
+Keeps the entire video centered without cropping it.
 
-None of these limits apply to the owner, and the owner's commands don't
-count toward the group limit.
+Sticker with sound
 
-With `#limite on` you turn them on for everyone, and with `#limite off`
-you turn them off again. Even when they're off, the limit of 10 commands
-every 10 s stays on, and the bot still waits a little between each message
-and sticker it sends, and never sends more than 20 stickers per minute. That can't be turned off, because it's
-what protects the number from a ban the most.
+"#s+a <link>"
 
-</details>
+Creates an animated sticker that preserves the video's audio.
 
-### Stickers from links
+Platform compatibility
 
-Send `#s` or `#s+a` followed by a video link, for example
-`#s https://vm.tiktok.com/...`. The bot downloads the video, removes the
-black borders and crops it square. If you add `completo`, it doesn't crop
-it and the whole video is shown. With `#s+a` the sticker has the video's
-sound.
+Platform| Supported content
+TikTok| Public videos.
+Facebook| Supported videos.
+X| Supported videos.
+YouTube| Videos, Shorts, and "youtu.be" links.
+Instagram| Public posts and Reels.
+Pinterest| Video and image pins, including "pin.it" links.
 
-It only accepts links from TikTok, Facebook, X (Twitter), YouTube,
-Instagram and Pinterest.
-With any other site it replies that it isn't allowed.
+Known restrictions:
 
-From Instagram it accepts public posts and reels. From a carousel it
-uses the first photo or video. Stories and private accounts don't work
-because they require logging in.
+- Instagram Stories and private accounts are not supported.
+- For Instagram carousels, only the first multimedia item is used.
+- YouTube channels and playlists are not supported.
+- Pinterest boards are not supported.
+- Links from unsupported websites are rejected.
+- Videos can be up to 50 MB and 2 minutes long, except Instagram, which does not use the same duration check.
 
-From YouTube it accepts videos and shorts, including `youtu.be` links.
-Channels and playlists are not supported.
+Optional dependencies
 
-From Pinterest it accepts video and image pins, including `pin.it`
-short links. Whole boards are not supported.
+To download content from links, you need:
 
-The video can be up to 50MB and up to 2 minutes long (Instagram videos
-aren't checked for length). The sticker uses the first 12 seconds when a user
-makes it and 20 when the owner does (change it with `#duracion`). The longer the
-sticker, the more it gets compressed so it stays under 1 MB.
+- "yt-dlp" (https://github.com/yt-dlp/yt-dlp)
+- "Instaloader" (https://instaloader.github.io/)
 
-**Links:** `#s <link>` needs [yt-dlp](https://github.com/yt-dlp/yt-dlp) for TikTok,
-Facebook, X, YouTube and Pinterest, and [instaloader](https://instaloader.github.io/) for Instagram. Both
-are optional: without them, everything else works the same.
+Both dependencies are optional. All other bot features remain available without them.
 
-On Termux, `bash start.sh` installs them if they're missing.
+On Termux, the "start.sh" installer attempts to install them if they are missing.
 
-Copy and paste each line separately.
+On Windows:
 
-Windows (cmd or PowerShell):
-
-```
 winget install yt-dlp.yt-dlp
 pip install instaloader
-```
 
-Linux (requires `pipx`):
+On Linux:
 
-```
 pipx install "yt-dlp[default]"
 pipx install instaloader
-```
 
-You can also put the executables in `bin/yt-dlp` and `bin/instaloader`,
-or set their paths with the `YTDLP_PATH` and `INSTALOADER_PATH` variables.
+You can also place the executables in "bin/yt-dlp" and "bin/instaloader", or configure their paths using the "YTDLP_PATH" and "INSTALOADER_PATH" environment variables.
 
-## Performance
+---
 
-<details>
-<summary><b>Bot speed (tap to see)</b></summary>
+Usage Limits and Performance
 
-The bot makes the stickers on the same phone or PC where you installed
-it, so the speed depends on that device. On a low-end phone, stickers
-take longer than on a high-end phone or a PC.
+The bot includes usage controls to prevent excessive requests and reduce the risk of overloading the system.
 
-Photos come out fast on almost any device. Videos take longer, because
-the bot converts them several times, lowering the quality each time,
-until the sticker is as small as WhatsApp allows. `#s+a` takes a bit
-longer because it also extracts the audio. With a link, it first has to
-download the video, so your internet speed matters too.
+Usage limits
 
-The bot converts up to 3 videos at a time. If more arrive, they wait
-their turn, and the bot tells each person how many files are ahead of
-theirs. If a conversion takes more than 2 minutes, the bot cancels it and
-says it took too long. If more than 30 are waiting, it reacts with 🕐 and
-doesn't make that sticker. The owner's videos don't wait in line: they go
-first as soon as a spot frees up and never get 🕐.
+The limit of 10 commands every 10 seconds per user is always active.
 
-On Termux you can change how many it converts at a time when you start
-the bot. On a high-end phone you can raise it to 5:
+The following additional limits can be enabled with "#limite on":
 
-```bash
-cd ~/botstickers && FFMPEG_MAX_CONCURRENT=5 bash start.sh
-```
+Control| Limit
+Delay between commands| 1 second.
+Delay between heavy conversions| 5 seconds.
+Heavy conversions| 6 per minute.
+Stickers per user| 15 per hour.
+Commands per group| 25 every 10 seconds.
+Commands per user| 10 every 10 seconds, always active.
 
-If your phone is low-end and Termux closes by itself while making
-stickers, lower it to 1 with `FFMPEG_MAX_CONCURRENT=1`.
+Heavy conversions include "#s+a", "#tomp4", "#cmp3", "#recortar", and "#s <link>".
 
-To make it faster:
+Limits are calculated using rolling time windows that gradually free up capacity. Limit notifications are sent at most once every 30 seconds per user.
 
-- Turn off battery saving for Termux. If it's on, Android may slow the
-  bot down or close it.
+The owner is exempt from these limits, and owner commands do not count toward group limits.
 
-</details>
+Even when additional limits are disabled, the bot retains its basic protection controls and a delay between outgoing messages and stickers.
 
-## Android (Termux)
+Multimedia processing
 
-### Install the bot
+- Up to 3 video conversions simultaneously.
+- Additional conversions wait in the queue.
+- The owner receives priority in the queue.
+- Conversions exceeding 2 minutes are canceled.
+- If more than 30 jobs are waiting, new requests are rejected.
 
-1. Install the Termux app from [F-Droid](https://f-droid.org/packages/com.termux/),
-   [GitHub](https://github.com/termux/termux-app/releases) or the
-   [Play Store](https://play.google.com/store/apps/details?id=com.termux).
-2. To install the bot, open Termux, paste this line and press Enter:
+Performance depends on your device, internet connection, and file size.
 
-   ```bash
-   pkg update -y && pkg upgrade -y -o Dpkg::Options::="--force-confnew" && pkg install -y git && git clone https://github.com/opgbl/botstickers ~/botstickers && cd ~/botstickers && bash start.sh
-   ```
+To improve performance on Termux, you can change the number of simultaneous conversions:
 
-   The first time takes a few minutes, because it downloads everything the bot needs.
-3. Choose how to link the bot: `1` with a code or `2` with a QR.
-4. The bot asks for your personal number, the owner's. If you chose a code,
-   it first asks for the number you're going to link too. Type the numbers
-   all together, with the country code and no spaces: `+50212345678`, not
-   `+502 1234 5678`.
-   The code lasts about 2 minutes. If it expires, the bot shows a new one.
+FFMPEG_MAX_CONCURRENT=5 bash start.sh
 
-If you get `dpkg was interrupted, you must manually run 'dpkg --configure -a'`,
-a previous Termux install stopped halfway. Copy this and then paste the
-install command again:
+For devices with fewer resources:
 
-```bash
-dpkg --configure -a
-```
+FFMPEG_MAX_CONCURRENT=1 bash start.sh
 
-If it asks something with `[Y/I/N/O/D/Z]`, type `Y` and press Enter.
+Disabling battery optimization for Termux is recommended.
 
-If you get `Mirror sync in progress?` or `Failed to fetch`, the package
-server Termux picked was being updated. Type:
+---
 
-```bash
-termux-change-repo
-```
+Installation on Android (Termux)
 
-Pick a server from **North America** or **Europe** (not one from China),
-move with the arrow keys and press Enter. Then paste the install command
-again. If `termux-change-repo` doesn't exist, just paste the install
-command again.
+Requirements
 
-### Stop the bot
+- Android.
+- "Termux" (https://github.com/termux/termux-app/releases).
+- Internet connection.
+- A WhatsApp account to link.
 
-Press `CTRL` + `C` (the `CTRL` key is in the row of keys above the
-keyboard). If it says "Reiniciando en 5 s", press `CTRL` + `C` again
-before it starts again.
+You can get Termux from "F-Droid" (https://f-droid.org/packages/com.termux/), "GitHub" (https://github.com/termux/termux-app/releases), or "Google Play" (https://play.google.com/store/apps/details?id=com.termux).
 
-If Android closed Termux and the bot keeps replying even though you can't
-see its session anymore, stop it with:
+Installation
 
-```bash
-pkill -f start.sh; pkill -f "node index.js"
-```
+Open Termux and run:
 
-To close Termux completely, type `exit` or tap "Exit" in the Termux
-notification.
+pkg update -y && pkg upgrade -y -o Dpkg::Options::="--force-confnew" && pkg install -y git && git clone https://github.com/lmpstudios-dev/W-B.git ~/botstickers && cd ~/botstickers && bash start.sh
 
-### Start the bot again
+The first installation may take several minutes while the required dependencies are downloaded.
 
-```bash
+Linking WhatsApp
+
+When the bot starts, select your preferred linking method:
+
+1. Option "1": Pairing code.
+2. Option "2": QR code.
+
+Next, enter your personal phone number, which will be registered as the owner.
+
+If you selected the pairing code method, you will also need to enter the WhatsApp number you want to link.
+
+Enter phone numbers with their country code and without spaces.
+
+Example:
+
++50212345678
+
+The pairing code expires after a limited time. If it expires, request a new one.
+
+Start the bot again
+
 cd ~/botstickers && bash start.sh
-```
 
-You don't need to link it again: the session stays saved in the
-`baileys_auth_info` folder.
+You do not need to link WhatsApp again as long as you keep "baileys_auth_info".
 
-If the bot was still running in the background, `start.sh` closes that
-copy before starting. That way there are never two copies at once.
+Stop the bot
 
-### Update the bot
+Press:
 
-Every time you start the bot with `bash start.sh`, it checks for a new
-version and asks if you want to update. Type `si` and Enter.
+"CTRL + C"
 
-To update by hand, stop the bot and type:
+If a message indicates that the bot will restart, press "CTRL + C" again before the countdown finishes.
 
-```bash
-cd ~/botstickers && git pull && bash start.sh
-```
+If Termux closes but the process continues in the background:
 
-If it says it couldn't update because you changed the bot's files,
-discard those changes and update:
+pkill -f start.sh
+pkill -f "node index.js"
 
-```bash
-cd ~/botstickers && git checkout . && git pull && bash start.sh
-```
+---
 
-You don't lose the session or your settings: the `baileys_auth_info`
-folder, `config/owners.json` and `config/settings.json` aren't touched
-when updating.
+Installation on Windows
 
-### If the bot stops replying when you leave Termux
+Requirements
 
-Android closes apps running in the background to save battery. If it closes
-Termux, the bot stops replying, and when you open it again it no longer
-answers commands older than 2 minutes. To avoid it:
+- Windows.
+- "Node.js" (https://nodejs.org/) version 22 or newer.
+- Git, if you want to install through the repository.
+- FFmpeg.
 
-- When Termux asks whether to stop optimizing battery usage, tap
-  "Allow". If you already cancelled it, go to Settings → Apps → Termux →
-  Battery and choose "Unrestricted".
-- Leave the Termux tab open. Don't close it from the recent apps.
-- Termux should show up in your notifications with "wake lock held". If it
-  doesn't, tap "Acquire wakelock" in that notification.
+Install FFmpeg
 
-### Connection problems or linking again
+Open PowerShell or CMD:
 
-If the bot doesn't connect, keeps disconnecting, or you logged out the
-session in WhatsApp, delete the session and link it again:
+winget install Gyan.FFmpeg
 
-```bash
-rm -rf ~/botstickers/baileys_auth_info && cd ~/botstickers && bash start.sh
-```
+Download the project
 
-### If the bot no longer replies to your commands
+You can download the repository from GitHub using Code → Download ZIP.
 
-Versions of the bot from before December 3, 2026 stopped receiving messages
-even though they said "Bot Conectado". This happened because WhatsApp
-changed how it sends contacts' status updates. First update the bot (see
-[Update the bot](#update-the-bot)). The first time it starts after the
-update, the bot can take a few minutes to catch up on pending messages.
-Commands sent to it while it was stuck get no reply.
+You can also use Git:
 
-If the bot still doesn't answer commands after updating, and nothing above
-worked, reinstall Termux from scratch:
+git clone https://github.com/lmpstudios-dev/W-B.git
 
-1. Go to Settings → Apps → Termux and tap "Force stop".
-2. Open "Storage" and tap "Clear data" and "Clear cache".
-3. Open Termux and install the bot again with the command in
-   [Install the bot](#install-the-bot).
+Open the project folder and run:
 
-This deletes everything that was in Termux, including the bot and its
-session, so you'll have to link it again. Before linking it, log out the
-bot's old session in WhatsApp (the steps are further down, in "Log out the
-linked device").
+iniciar.bat
 
-### Remove the bot completely
+The first execution will install the required dependencies.
 
-1. Stop the bot.
-2. Log out the session in WhatsApp (the steps are further down, in
-   "Log out the linked device").
-3. Delete the bot's folder:
+Follow the on-screen instructions to link WhatsApp.
 
-   ```bash
-   rm -rf ~/botstickers
-   ```
+Stop the bot
 
-4. Optional: if you don't use Node.js or ffmpeg for anything else, you
-   can remove them too:
+Close the "iniciar.bat" window or press "CTRL + C".
 
-   ```bash
-   pkg uninstall -y nodejs-lts ffmpeg
-   ```
+If Windows asks whether you want to terminate the batch job, type "Y" and press Enter.
 
+Start the bot again
 
-## Windows
+Open "iniciar.bat".
 
-### Install the bot
+You do not need to link WhatsApp again as long as you keep the session folder.
 
-1. Install [Node.js](https://nodejs.org) (version 22 or newer).
-2. Install ffmpeg. In PowerShell or CMD:
+---
 
-   ```
-   winget install Gyan.FFmpeg
-   ```
+Installation on Linux
 
-3. Download the bot from Code > Download ZIP and unzip it.
+Requirements
 
-   You can also download it with Git. If you don't have it, install it in
-   PowerShell or CMD with `winget install Git.Git`, close the window and
-   open a new one. Then type:
+- Node.js 22 or newer.
+- Git.
+- FFmpeg.
+- Python and pipx if you want to use link downloads.
 
-   ```
-   git clone https://github.com/opgbl/botstickers
-   ```
+Clone the repository:
 
-   The bot ends up in the `botstickers` folder, inside the folder where you
-   typed the command. If you didn't change folders, it's
-   `C:\Users\YourUser\botstickers`.
+git clone https://github.com/lmpstudios-dev/W-B.git
 
-4. Open `iniciar.bat`. The first time, it installs the dependencies.
-5. Choose how to link the bot: `1` with a code or `2` with a QR.
-6. The bot asks for your personal number, the owner's. If you chose a code,
-   it first asks for the number you're going to link too. Type the numbers
-   all together, with the country code and no spaces: `+50212345678`, not
-   `+502 1234 5678`.
-   The code lasts about 2 minutes. If it expires, the bot shows a new one.
+Enter the project folder:
 
-### Stop the bot
+cd W-B
 
-Close the `iniciar.bat` window. You can also press `Ctrl` + `C` and, when
-it asks "¿Desea terminar el trabajo por lotes?" ("Terminate batch job?"),
-type `S` (or `Y`) and Enter.
+Start the bot:
 
-### Start the bot again
+bash start.sh
 
-Open `iniciar.bat` again. You don't need to link it again.
+Follow the on-screen instructions to install dependencies and link WhatsApp.
 
-### Update the bot
+---
 
-Every time you open `iniciar.bat`, it checks for a new version and asks
-if you want to update. Type `si` and Enter. You keep your session and
-settings.
+Owner Configuration
 
-If `iniciar.bat` never says "Buscando actualizaciones...", you have an
-old version that doesn't update itself. Update it by hand once:
+The owner's phone number is requested during the first linking process and stored in:
+
+config/owners.json
+
+Change the owner on Termux
+
+Stop the bot and run the following command, replacing the example number:
+
+cd ~/botstickers && echo '["50212345678"]' > config/owners.json && bash start.sh
+
+Change the owner on Windows
 
 1. Stop the bot.
-2. Download the ZIP again and unzip it into a new folder.
-3. Copy the `baileys_auth_info` folder and the `config/owners.json` and
-   `config/settings.json` files from the old folder into the new one. If
-   `config/settings.json` doesn't exist, it's because you never used the
-   owner commands, and you don't need to copy it.
-4. Open `iniciar.bat` in the new folder.
+2. Open "config/owners.json".
+3. Replace the previous number.
+4. Save the file.
+5. Start "iniciar.bat" again.
 
-If you downloaded the bot with Git, just type `git pull` in the bot's
-folder and open `iniciar.bat`.
+Multiple owners
 
-### If the bot no longer replies to your commands
+You can register multiple phone numbers:
 
-Versions of the bot from before December 3, 2026 stopped receiving messages
-even though they said "Bot Conectado". Update the bot as explained above.
-The first time it starts after the update, the bot can take a few minutes to
-catch up on pending messages. Commands sent to it while it was stuck get no
-reply.
+[
+  "50212345678",
+  "50287654321"
+]
 
-### Connection problems or linking again
+Use the country code and enter each number without spaces or additional symbols.
 
-If the bot doesn't connect, keeps disconnecting, or you logged out the
-session in WhatsApp, stop the bot, delete the `baileys_auth_info` folder
-and open `iniciar.bat` again.
+Default sticker pack
 
-### Remove the bot completely
+If you do not use "#paquete", stickers are created with:
 
-1. Stop the bot.
-2. Log out the session in WhatsApp (the steps are below).
-3. Delete the folder where you unzipped the bot.
-4. Optional: if you don't use Node.js or ffmpeg for anything else,
-   uninstall Node.js from Settings > Apps, and ffmpeg with:
+- Pack: "GoodStickers"
+- Author: the name of the person who creates the sticker.
 
-   ```
-   winget uninstall Gyan.FFmpeg
-   ```
+If you change the pack using "#paquete", new stickers will use the configured values. Previously created stickers will not be modified.
 
-## Log out the linked device
+---
 
-This disconnects the bot from your WhatsApp. It's useful if you won't use
-it anymore, if you think someone else has your session, or if you want to
-link another number.
+Troubleshooting
+
+Error: "dpkg was interrupted"
+
+Run:
+
+dpkg --configure -a
+
+Then run the installation command again.
+
+Error: "Failed to fetch"
+
+The selected package server may be temporarily unavailable.
+
+Run:
+
+termux-change-repo
+
+Select a server in North America or Europe, then try installing again.
+
+The bot stops responding
+
+Check that the process is still running and that WhatsApp maintains its linked session.
+
+If you are using Android:
+
+1. Open Settings.
+2. Go to Apps.
+3. Select Termux.
+4. Open Battery settings.
+5. Select Unrestricted.
+
+You can also keep the Termux "wakelock" active through its notification.
+
+Connection or session problems
+
+If WhatsApp closed the session or the bot cannot connect, you can delete the local credentials and link again.
+
+Warning: This deletes your saved session.
+
+On Termux:
+
+rm -rf ~/botstickers/baileys_auth_info
+cd ~/botstickers && bash start.sh
+
+On Windows, stop the bot and delete the "baileys_auth_info" folder.
+
+The bot appears connected but does not respond
+
+Some versions released before December 3, 2026 had message reception issues due to changes in WhatsApp.
+
+Update the project and restart the bot. After updating, it may take a few minutes to catch up with pending messages.
+
+---
+
+Updating the Bot
+
+The bot checks for new versions at startup and asks for your permission before downloading an update.
+
+Termux
+
+cd ~/botstickers && git pull
+
+Then:
+
+bash start.sh
+
+Windows
+
+If you installed using Git:
+
+git pull
+
+Then open "iniciar.bat".
+
+If you installed using a ZIP file, download the new version and preserve your personal session and configuration files before replacing the previous folder.
+
+Important: Do not accidentally share or delete "baileys_auth_info", "config/owners.json", or "config/settings.json" during an update.
+
+---
+
+Logging Out of WhatsApp
+
+To disconnect the bot:
 
 1. Open WhatsApp on your phone.
-2. On Android, tap the three dots (⋮) at the top right. On iPhone, go to
-   Settings.
-3. Go to Linked devices.
-4. Tap the bot's device and then Log out.
+2. On Android, tap the three-dot menu. On iPhone, open Settings.
+3. Go to Linked Devices.
+4. Select the bot's linked device.
+5. Tap Log Out.
 
-After this the bot can't get in anymore. If you start it, it will show
-"Sesión cerrada por WhatsApp". To use it again, follow the steps in
-"Connection problems or linking again" for Termux or Windows.
+After logging out, the bot will no longer be able to use that connection.
 
-If you change phones or link the bot again, also remove the old device
-from Linked devices.
+To use it again, you will need to link WhatsApp again.
+
+---
+
+Uninstallation
+
+Android
+
+1. Stop the bot.
+2. Log out from WhatsApp.
+3. Run:
+
+rm -rf ~/botstickers
+
+If you no longer use Node.js or FFmpeg for other projects, you can uninstall them:
+
+pkg uninstall -y nodejs-lts ffmpeg
+
+Windows
+
+1. Stop the bot.
+2. Log out from WhatsApp.
+3. Delete the project folder.
+4. Optionally uninstall Node.js and FFmpeg if you do not use them for other projects.
+
+---
+
+L.M.P BOT — L.M.P STUDIOS
+
+Built to make creating and managing WhatsApp stickers easier.
